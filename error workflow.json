@@ -1,0 +1,66 @@
+{
+  "name": "error workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        0
+      ],
+      "id": "43ff50b8-37e0-485c-b923-ebba08aa1d21",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "sales@example.com",
+        "subject": "=Problem in {{ $json.workflow.name }}",
+        "emailType": "text",
+        "message": "=Workflow: {{ $json.workflow.name }} Failed at: {{ $json.execution.lastNodeExecuted }} Error: {{ $json.execution.error.message }} Open it: {{ $json.execution.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        112,
+        0
+      ],
+      "id": "f81a938f-c5ae-49eb-826a-41016c97f3d9",
+      "name": "Send a message",
+      "webhookId": "16bc03e5-0999-43d6-9fa3-58ea30ef7628",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "mUd3RTXqM4596jh0",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d2322ba6-4afb-46db-a35f-8d88e507fd73",
+  "meta": {
+    "instanceId": "dfa8d0335178780f7c9a951822c63112d067d96bdb67abe97c75bfec8e5b4000"
+  },
+  "nodeGroups": [],
+  "id": "ZFt2A3r80ltOI8DS",
+  "tags": []
+}
